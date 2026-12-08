@@ -585,9 +585,13 @@ export async function runVectorValidation({
   onProgress,
   yieldToEventLoop,
 }) {
-  const allVectors = [...vectors, ...vectorsPq].filter((v) => {
-    if (v.mode !== 0x00 && v.mode !== 0x01) return false
-    return true
+  const allVectors = [...vectors, ...vectorsPq].filter((vector) => {
+    for (const field of ['encryptions', 'exports']) {
+      if (vector[field] != null && !Array.isArray(vector[field])) {
+        throw new TypeError('Expected vector ' + field + ' to be an array')
+      }
+    }
+    return vector.mode === 0x00 || vector.mode === 0x01
   })
 
   let completedOps = 0

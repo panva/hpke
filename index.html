@@ -3749,10 +3749,18 @@
         let failedOpsSinceLastBox = 0
 
         const updateProgressUI = ({ completedOps, passedOps, failedOps, totalOps }) => {
-          progressInfo.innerHTML = `
-            <span>Total: ${totalOps} operations</span>
-            <span><span class="passed">✓ ${passedOps}</span> <span class="failed">✗ ${failedOps}</span></span>
-          `
+          const total = document.createElement('span')
+          total.textContent = `Total: ${totalOps} operations`
+
+          const counts = document.createElement('span')
+          const passed = document.createElement('span')
+          passed.className = 'passed'
+          passed.textContent = `✓ ${passedOps}`
+          const failed = document.createElement('span')
+          failed.className = 'failed'
+          failed.textContent = `✗ ${failedOps}`
+          counts.append(passed, ' ', failed)
+          progressInfo.replaceChildren(total, counts)
 
           const percentComplete = (completedOps / totalOps) * 100
           const boxesToFill = Math.floor(percentComplete / 5)
