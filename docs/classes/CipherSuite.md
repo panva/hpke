@@ -82,9 +82,9 @@ Traditional algorithms
 import * as HPKE from 'hpke'
 
 const suite: HPKE.CipherSuite = new HPKE.CipherSuite(
-  HPKE.KEM_DHKEM_P256_HKDF_SHA256,
-  HPKE.KDF_HKDF_SHA256,
-  HPKE.AEAD_AES_128_GCM,
+  HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+  HPKE.KDF_HKDF_SHA384,
+  HPKE.AEAD_AES_256_GCM,
 )
 ```
 

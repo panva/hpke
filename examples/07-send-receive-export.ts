@@ -4,8 +4,8 @@ const encoder = new TextEncoder()
 
 // Cipher suite components (agreed upon by both sender and recipient upfront)
 const suite = new HPKE.CipherSuite(
-  HPKE.KEM_DHKEM_P256_HKDF_SHA256,
-  HPKE.KDF_HKDF_SHA256,
+  HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+  HPKE.KDF_HKDF_SHA384,
   HPKE.AEAD_EXPORT_ONLY,
 )
 

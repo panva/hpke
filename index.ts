@@ -20,9 +20,9 @@
  *
  * // 1. Choose a cipher suite
  * const suite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
- *   HPKE.KDF_HKDF_SHA256,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+ *   HPKE.KDF_HKDF_SHA384,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  *
  * // 2. Generate recipient key pair
@@ -521,9 +521,9 @@ export class CipherSuite<K extends Key = Key> {
    * import * as HPKE from 'hpke'
    *
    * const suite: HPKE.CipherSuite = new HPKE.CipherSuite(
-   *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
-   *   HPKE.KDF_HKDF_SHA256,
-   *   HPKE.AEAD_AES_128_GCM,
+   *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+   *   HPKE.KDF_HKDF_SHA384,
+   *   HPKE.AEAD_AES_256_GCM,
    * )
    * ```
    *
@@ -1717,9 +1717,9 @@ function checkExtractable(extractable: unknown): asserts extractable is boolean 
  *
  * // Using a built-in KDF
  * const suite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
- *   HPKE.KDF_HKDF_SHA256,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+ *   HPKE.KDF_HKDF_SHA384,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  *
  * // Creating and using a custom KDF implementation
@@ -1750,9 +1750,9 @@ function checkExtractable(extractable: unknown): asserts extractable is boolean 
  * })
  *
  * const customSuite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
  *   customKDF,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  * ```
  *
@@ -1927,9 +1927,9 @@ export async function LabeledExpand(
  *
  * // Using a built-in KEM
  * const suite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
- *   HPKE.KDF_HKDF_SHA256,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+ *   HPKE.KDF_HKDF_SHA384,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  *
  * // Creating and using a custom KEM implementation
@@ -1995,7 +1995,7 @@ export async function LabeledExpand(
  * const customSuite = new HPKE.CipherSuite(
  *   customKEM,
  *   HPKE.KDF_HKDF_SHA256,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  * ```
  *
@@ -2168,9 +2168,9 @@ function isKey(key: unknown, type: string, extractable?: boolean): asserts key i
  *
  * // Using a built-in AEAD
  * const suite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
- *   HPKE.KDF_HKDF_SHA256,
- *   HPKE.AEAD_AES_128_GCM,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+ *   HPKE.KDF_HKDF_SHA384,
+ *   HPKE.AEAD_AES_256_GCM,
  * )
  *
  * // Creating and using a custom AEAD implementation
@@ -2196,8 +2196,8 @@ function isKey(key: unknown, type: string, extractable?: boolean): asserts key i
  * })
  *
  * const customSuite = new HPKE.CipherSuite(
- *   HPKE.KEM_DHKEM_P256_HKDF_SHA256,
- *   HPKE.KDF_HKDF_SHA256,
+ *   HPKE.KEM_DHKEM_P384_HKDF_SHA384,
+ *   HPKE.KDF_HKDF_SHA384,
  *   customAEAD,
  * )
  * ```

@@ -2351,20 +2351,20 @@
           updateDemoSection()
         })
 
-        // Auto-select first available algorithm
-        const autoSelectFirst = (select, algorithms, type) => {
-          for (const opt of select.options) {
-            if (opt.disabled) continue
-            select.value = opt.value
-            const stateKey = `selected${type.toUpperCase()}`
-            demoState[stateKey] = selectPreferredAlgorithm(algorithms, opt.value, type)
-            break
-          }
+        // Prefer the example cipher suite, falling back to the first available algorithm.
+        const autoSelect = (select, algorithms, type, preferred) => {
+          const available = Array.from(select.options).filter((opt) => !opt.disabled)
+          const option = available.find((opt) => opt.value === preferred) ?? available[0]
+          if (!option) return
+
+          select.value = option.value
+          const stateKey = `selected${type.toUpperCase()}`
+          demoState[stateKey] = selectPreferredAlgorithm(algorithms, option.value, type)
         }
 
-        autoSelectFirst(kemSelect, ALL_KEMS, 'kem')
-        autoSelectFirst(kdfSelect, ALL_KDFS, 'kdf')
-        autoSelectFirst(aeadSelect, ALL_AEADS, 'aead')
+        autoSelect(kemSelect, ALL_KEMS, 'kem', 'KEM_DHKEM_P384_HKDF_SHA384')
+        autoSelect(kdfSelect, ALL_KDFS, 'kdf', 'KDF_HKDF_SHA384')
+        autoSelect(aeadSelect, ALL_AEADS, 'aead', 'AEAD_AES_256_GCM')
 
         // Update labels after auto-selection
         updateAlgoLabel('kemLabel', demoState.selectedKEM, 'KEM')
